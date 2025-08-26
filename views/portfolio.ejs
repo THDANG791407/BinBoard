@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh mục</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Danh mục</h1>
+    <table border="1">
+        <tr>
+            <th>symbol</th>
+            <th>số lượng</th>
+            <th>giá hiện tại</th>
+            <th>giá trị</th>
+        </tr>
+        <% portfolio.forEach(asset => { %>
+            <tr>
+                <td><%= asset.symbol %></td>
+                <td><%= asset.amount %></td>
+                <td><%= asset.price %></td>
+                <td><%= asset.value.toFixed(2) %></td>
+            </tr>
+        <% }) %>
+
+    </table>
+    <h3>Tổng giá trị: <%= totalValue.toFixed(2) %> usd</h3>
+    <div style="width: 400px; height: 200px">
+        <canvas id="myChart"></canvas>
+    </div>
+    
+    <script>
+        const ctx = document.getElementById("myChart");
+        new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: <%- JSON.stringify(portfolio.map(a => a.symbol)) %>,
+                datasets: [{
+                    label: "Danh muc",
+                    data: <%- JSON.stringify(portfolio.map(a => a.value)) %>
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
